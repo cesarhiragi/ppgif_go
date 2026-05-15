@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Acadêmico Responsivo</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #233a70;
+            --secondary: #2d4f9d;
+            --light: #f5f5f5;
+            --text: #333;
+            --white: #fff;
+            --border: #ddd;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f7f7f7;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .top-header {
+            background:
+                linear-gradient(rgba(35, 58, 112, .88), rgba(35, 58, 112, .88)),
+                url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=1600&auto=format&fit=crop');
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* TOPO */
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-box {
+            width: 52px;
+            height: 52px;
+            border: 2px solid white;
+            border-radius: 10px;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .header-actions a {
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        /* =========================
+           MENU
+        ========================= */
+
+        #menu-toggle {
+            display: none;
+        }
+
+        .menu-button {
+            display: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: white;
+        }
+
+        /* NAV */
+
+        .navbar {
+            margin-top: 20px;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-list a {
+            color: white;
+            padding: 10px 0;
+            display: block;
+            transition: 0.2s;
+        }
+
+        .nav-list a:hover {
+            opacity: 0.7;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 20px 60px;
+        }
+
+        .breadcrumb {
+            background: #e9e9e9;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .content-card h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .content-card h3 {
+            margin-top: 35px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .content-card p {
+            margin-bottom: 18px;
+        }
+
+        .content-card ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .content-card li {
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            font-weight: bold;
+            margin: 25px 0;
+        }
+
+        /* GRID */
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .info-box {
+            border: 1px solid var(--border);
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .info-box h4 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: var(--primary);
+            color: white;
+            margin-top: 50px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        /* =========================
+           RESPONSIVO
+        ========================= */
+
+        @media (max-width: 768px) {
+
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            /* BOTÃO MENU */
+
+            .menu-button {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                z-index: 1000;
+            }
+
+            /* MENU FECHADO */
+
+            .navbar {
+                display: none;
+                width: 100%;
+            }
+
+            /* MENU ABERTO */
+
+            #menu-toggle:checked+.menu-button+.navbar {
+                display: block;
+            }
+
+            .nav-list {
+                flex-direction: column;
+                gap: 0;
+                margin-top: 20px;
+                background: rgba(0, 0, 0, 0.18);
+                border-radius: 8px;
+                overflow: hidden;
+            }
+
+            .nav-list li {
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .nav-list a {
+                padding: 14px 18px;
+            }
+
+            .content-card {
+                padding: 25px;
+            }
+
+            .content-card h2 {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .main-container {
+                padding: 20px 12px 40px;
+            }
+
+            .content-card {
+                padding: 20px;
+            }
+
+            .logo-box {
+                width: 42px;
+                height: 42px;
+            }
+
+            .logo h1 {
+                font-size: 1.3rem;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .header-actions a {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="top-header">
+
+        <div class="header-container">
+
+            <div class="header-top">
+
+                <div class="logo">
+                    <div class="logo-box"></div>
+                    <h1>PortalBio</h1>
+                </div>
+
+                <div class="header-actions">
+                    <a href="#">Acessar minha conta</a>
+                    <a href="#">Contato</a>
+                </div>
+
+            </div>
+
+            <!-- MENU RESPONSIVO -->
+
+            <input type="checkbox" id="menu-toggle">
+
+            <label for="menu-toggle" class="menu-button">
+                ☰
+            </label>
+
+            <nav class="navbar">
+
+                <ul class="nav-list">
+                    <li><a href="#">Ingresso</a></li>
+                    <li><a href="#">Laboratórios</a></li>
+                    <li><a href="#">Comunicação</a></li>
+                    <li><a href="#">Documentos</a></li>
+                    <li><a href="#">Disciplinas</a></li>
+                    <li><a href="#">Patentes</a></li>
+                    <li><a href="#">Empresas</a></li>
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- CONTEÚDO -->
+
+    <main class="main-container">
+
+        <div class="breadcrumb">
+            Home / Ingresso
+        </div>
+
+        <section class="content-card">
+
+            <h2>Processo Seletivo</h2>
+
+            <p>
+                O ingresso no programa ocorre mediante edital de seleção.
+                O processo seletivo envolve análise curricular,
+                projeto de pesquisa e avaliação da banca examinadora.
+            </p>
+
+            <p class="highlight">
+                Antes de iniciar a inscrição, leia atentamente as normas complementares.
+            </p>
+
+            <h3>1. Passos</h3>
+
+            <ul>
+                <li>Identificar a área de concentração.</li>
+                <li>Consultar orientadores disponíveis.</li>
+                <li>Efetuar inscrição online.</li>
+                <li>Preencher proposta e currículo.</li>
+            </ul>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <h4>Inscrição</h4>
+                    <p>
+                        Cadastro realizado totalmente online.
+                    </p>
+                </div>
+
+                <div class="info-box">
+                    <h4>Documentação</h4>
+                    <p>
+                        Envio digital de documentos PDF.
+                    </p>
+                </div>
+
+                <div class="info-box">
+                    <h4>Resultado</h4>
+                    <p>
+                        Divulgação oficial no portal.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-container">
+            © 2026 - Portal Acadêmico
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
